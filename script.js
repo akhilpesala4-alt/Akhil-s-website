@@ -26,13 +26,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const ITEMS = [
         {
             id: 'p1', type: 'project', label: 'Project 01', category: 'Web Development', icon: '🌐',
-            cover: '', tag: 'Web',
+            cover: 'images/project1/final%20image.jpeg', tag: 'Web',
             title: 'Personal Portfolio Website',
             summary: 'An interactive 3D portfolio built with HTML, CSS and JavaScript.',
             badge: 'PROJECT 01 · WEB',
             tagline: 'The site you are looking at — designed and coded from scratch.',
             status: 'Live',
-            images: [],
+            images: [
+                { url: 'images/project1/final%20image.jpeg', title: 'Final Result', caption: 'The finished project.' }
+                // To add more photos: put a comma after the line above, then copy it and change the url/title/caption
+            ],
             objective: 'Create a personal website that feels alive: smooth animations, a 3D background and an easy way to showcase my work.',
             points: [
                 { name: 'Design', text: 'A calm twilight palette with glass cards and gradient accents.' },
