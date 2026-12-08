@@ -28,11 +28,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ============================================================
        ✏️ SENSOR PHOTOS FOLDER (Project 04)
-       Folder where your sensor photos are stored, relative to index.html.
-       Must end with "/". Change it if your folder has another name.
+       The script tries these folders in order and uses the first one
+       where your photos load. Put your real folder FIRST if you know it.
+       Each must end with "/" ('' means next to index.html).
        ============================================================ */
-    const P4 = 'images/project4/';
-    const img = name => P4 + encodeURIComponent(name);   // handles spaces & brackets in file names
+    const BASES = ['images/project4/', 'images/Project4/', 'images/project 4/', 'images/', 'Images/', 'image/', 'project4/', 'sensors/', ''];
+    let baseIdx = 0;
+    const src = file => BASES[baseIdx] + encodeURIComponent(file);
+    const imSrc = im => im.file ? src(im.file) : im.url;
+    // attributes that make an <img> fall back to the next folder when it fails to load
+    const fAttr = im => im.file
+        ? `data-f="${encodeURIComponent(im.file)}" data-i="${baseIdx}" onload="window.__ok(this)" onerror="window.__fb(this)"`
+        : 'onerror="this.remove()"';
+    window.__ok = el => { baseIdx = +el.dataset.i || 0; };
+    window.__fb = el => {
+        const f = el.dataset.f;
+        if (!f) return;
+        const i = (+el.dataset.i || 0) + 1;
+        if (i >= BASES.length) { el.onerror = null; console.warn('Image not found in any folder:', decodeURIComponent(f)); return; }
+        el.dataset.i = i;
+        el.src = BASES[i] + f;
+    };
 
     /* ============================================================
        ✏️ EDIT HERE: YOUR PROJECTS & HACKATHONS
@@ -88,33 +104,33 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             id: 'p4', type: 'project', label: 'Project 04', category: 'Hardware', icon: '🔧',
-            cover: img('magnetuc hallineear.JPG.jpeg'), tag: 'Hardware',
+            cover: '', coverFile: 'magnetuc hallineear.JPG.jpeg', tag: 'Hardware',
             title: 'Arduino Sensor Exploration',
             summary: 'Hands-on experiments with 11 sensors on an Arduino UNO R4 Minima: tilt, PIR, IR, laser, Hall, touch, temperature, soil moisture, ultrasonic and more.',
             badge: 'PROJECT 04 · HARDWARE',
             tagline: 'Wiring up sensors, reading their signals and triggering LEDs and a buzzer.',
             status: 'Documented',
             images: [
-                { url: img('angle tilt.JPG.jpeg'),          title: 'Tilt (Angle) Sensor',          caption: 'A tilt switch module connected to the Arduino. When the sensor is tilted, its output changes and the red LED on the breadboard turns on.' },
-                { url: img('angle tilt (2).JPG.jpeg'),      title: 'Tilt (Angle) Sensor',          caption: 'Close view of the tilt sensor wiring (VCC, GND and signal) on the Arduino UNO R4 Minima.' },
-                { url: img('Infrared_sr501_1.jpeg'),        title: 'PIR Motion Sensor (SR501)',    caption: 'The SR501 PIR sensor detects infrared heat from a moving hand. On detection, the Arduino lights the blue LED.' },
-                { url: img('Infrared_sr501_2.jpeg'),        title: 'PIR Motion Sensor (SR501)',    caption: 'Another angle of the PIR sensor, showing the dome lens and the two potentiometers for sensitivity and delay.' },
-                { url: img('ir_1.jpeg'),                    title: 'IR Receiver Module',           caption: 'An infrared receiver reading signals from an AC remote control. The decoded values are shown on the Serial Monitor.' },
-                { url: img('ir2.JPG.jpeg'),                 title: 'IR Obstacle Sensor',           caption: 'The IR sensor detects a nearby object (a power bank). Its green indicator and the yellow LED turn on when an obstacle is close.' },
-                { url: img('Lazer_1.jpeg'),                 title: 'Laser Module',                 caption: 'A laser diode module switched on from an Arduino digital pin, projecting a red beam on the table.' },
-                { url: img('Lazer_2.jpeg'),                 title: 'Laser Module',                 caption: 'The laser module from another angle, powered with 5V, GND and a signal wire from the board.' },
-                { url: img('magnetuc hallineear.JPG.jpeg'), title: 'Linear Hall Sensor',           caption: 'A linear Hall-effect sensor detecting a magnet. The red LED on the module lights up as the magnet comes close.' },
-                { url: img('Speed_1.jpeg'),                 title: 'Speed (Slot) Sensor',          caption: 'A slot-type IR speed sensor. Its green LED shows the beam is clear; blocking the slot gives a pulse used to count speed.' },
-                { url: img('Speed_2.jpeg'),                 title: 'Speed (Slot) Sensor',          caption: 'The speed sensor tested with a finger placed in the slot, connected to the Arduino with signal, VCC and GND wires.' },
-                { url: img('Temperature_1.jpeg'),           title: 'DHT11 Temperature & Humidity', caption: 'A DHT11 module connected through a breadboard. It measures air temperature and humidity.' },
-                { url: img('Temperature_2.jpeg'),           title: 'DHT11 Temperature & Humidity', caption: 'Another view of the DHT11 wiring with the Arduino, sending readings over the USB cable.' },
-                { url: img('Touch_1.jpeg'),                 title: 'Capacitive Touch Sensor',      caption: 'A touch sensor pad connected to the Arduino. In the idle state the LED stays off.' },
-                { url: img('Touch_2.jpeg'),                 title: 'Capacitive Touch Sensor',      caption: 'Touching the circular pad with a finger switches the blue LED on.' },
-                { url: img('Tracking_module_1.jpeg'),       title: 'Tracking (Line) Module',       caption: 'A tracking module with a potentiometer to set the detection threshold. The green LED shows its output state.' },
-                { url: img('Tracking_modul_2e.jpeg'),       title: 'Tracking (Line) Module',       caption: 'When the sensor is triggered, the Arduino turns the blue LED on.' },
-                { url: img('Tracking_module_3.jpeg'),       title: 'Tracking (Line) Module',       caption: 'Testing the module response again, with the LED circuit and resistor on the second Arduino.' },
-                { url: img('soilmoisture.JPG.jpeg'),        title: 'Soil Moisture Sensor',         caption: 'A soil moisture probe wrapped in plastic during a wet/dry test. The yellow LED on the breadboard shows the reading.' },
-                { url: img('ultrasonic.JPG.jpeg'),          title: 'Ultrasonic Sensor + Buzzer',   caption: 'An HC-SR04 ultrasonic distance sensor with a red LED and a buzzer that alert when an object comes close.' }
+                { file: ('angle tilt.JPG.jpeg'),          title: 'Tilt (Angle) Sensor',          caption: 'A tilt switch module connected to the Arduino. When the sensor is tilted, its output changes and the red LED on the breadboard turns on.' },
+                { file: ('angle tilt (2).JPG.jpeg'),      title: 'Tilt (Angle) Sensor',          caption: 'Close view of the tilt sensor wiring (VCC, GND and signal) on the Arduino UNO R4 Minima.' },
+                { file: ('Infrared_sr501_1.jpeg'),        title: 'PIR Motion Sensor (SR501)',    caption: 'The SR501 PIR sensor detects infrared heat from a moving hand. On detection, the Arduino lights the blue LED.' },
+                { file: ('Infrared_sr501_2.jpeg'),        title: 'PIR Motion Sensor (SR501)',    caption: 'Another angle of the PIR sensor, showing the dome lens and the two potentiometers for sensitivity and delay.' },
+                { file: ('ir_1.jpeg'),                    title: 'IR Receiver Module',           caption: 'An infrared receiver reading signals from an AC remote control. The decoded values are shown on the Serial Monitor.' },
+                { file: ('ir2.JPG.jpeg'),                 title: 'IR Obstacle Sensor',           caption: 'The IR sensor detects a nearby object (a power bank). Its green indicator and the yellow LED turn on when an obstacle is close.' },
+                { file: ('Lazer_1.jpeg'),                 title: 'Laser Module',                 caption: 'A laser diode module switched on from an Arduino digital pin, projecting a red beam on the table.' },
+                { file: ('Lazer_2.jpeg'),                 title: 'Laser Module',                 caption: 'The laser module from another angle, powered with 5V, GND and a signal wire from the board.' },
+                { file: ('magnetuc hallineear.JPG.jpeg'), title: 'Linear Hall Sensor',           caption: 'A linear Hall-effect sensor detecting a magnet. The red LED on the module lights up as the magnet comes close.' },
+                { file: ('Speed_1.jpeg'),                 title: 'Speed (Slot) Sensor',          caption: 'A slot-type IR speed sensor. Its green LED shows the beam is clear; blocking the slot gives a pulse used to count speed.' },
+                { file: ('Speed_2.jpeg'),                 title: 'Speed (Slot) Sensor',          caption: 'The speed sensor tested with a finger placed in the slot, connected to the Arduino with signal, VCC and GND wires.' },
+                { file: ('Temperature_1.jpeg'),           title: 'DHT11 Temperature & Humidity', caption: 'A DHT11 module connected through a breadboard. It measures air temperature and humidity.' },
+                { file: ('Temperature_2.jpeg'),           title: 'DHT11 Temperature & Humidity', caption: 'Another view of the DHT11 wiring with the Arduino, sending readings over the USB cable.' },
+                { file: ('Touch_1.jpeg'),                 title: 'Capacitive Touch Sensor',      caption: 'A touch sensor pad connected to the Arduino. In the idle state the LED stays off.' },
+                { file: ('Touch_2.jpeg'),                 title: 'Capacitive Touch Sensor',      caption: 'Touching the circular pad with a finger switches the blue LED on.' },
+                { file: ('Tracking_module_1.jpeg'),       title: 'Tracking (Line) Module',       caption: 'A tracking module with a potentiometer to set the detection threshold. The green LED shows its output state.' },
+                { file: ('Tracking_modul_2e.jpeg'),       title: 'Tracking (Line) Module',       caption: 'When the sensor is triggered, the Arduino turns the blue LED on.' },
+                { file: ('Tracking_module_3.jpeg'),       title: 'Tracking (Line) Module',       caption: 'Testing the module response again, with the LED circuit and resistor on the second Arduino.' },
+                { file: ('soilmoisture.JPG.jpeg'),        title: 'Soil Moisture Sensor',         caption: 'A soil moisture probe wrapped in plastic during a wet/dry test. The yellow LED on the breadboard shows the reading.' },
+                { file: ('ultrasonic.JPG.jpeg'),          title: 'Ultrasonic Sensor + Buzzer',   caption: 'An HC-SR04 ultrasonic distance sensor with a red LED and a buzzer that alert when an object comes close.' }
             ],
             objective: 'Understand how different sensors detect motion, light, magnetic fields, touch, temperature, moisture and distance by wiring each one to an Arduino and seeing the result.',
             points: [
@@ -280,12 +296,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const card = document.createElement('div');
             card.className = 'card glass tilt';
             card.style.animationDelay = (idx * 70) + 'ms';
-            const cover = item.cover || (item.images[0] && item.images[0].url);
+            const first = item.images[0];
+            const coverObj = item.coverFile ? { file: item.coverFile } : (first && first.file ? first : null);
+            const cover = coverObj ? src(coverObj.file) : (item.cover || (first && first.url));
             const hues = ['139,123,255', '94,234,212', '255,158,203'];
             const thumbStyle = cover ? '' : `background: linear-gradient(135deg, rgba(${hues[idx % 3]},.28), rgba(13,11,31,.6));`;
             card.innerHTML = `
                 <div class="card-thumb" style="${thumbStyle}">
-                    ${cover ? `<img src="${cover}" alt="${item.title}" onerror="this.remove()">` : item.icon}
+                    ${cover ? `<img src="${cover}" alt="${item.title}" ${coverObj ? fAttr(coverObj) : 'onerror="this.remove()"'}>` : item.icon}
                     <span class="card-tag">${item.tag}</span>
                 </div>
                 <div class="card-meta">${item.label} · ${item.category}</div>
@@ -329,11 +347,11 @@ document.addEventListener('DOMContentLoaded', () => {
             <div>
                 <div class="m-title">Photo gallery (${it.images.length})</div>
                 <div class="gallery-main">
-                    <img id="g-img" src="${it.images[0].url}" alt="${it.images[0].title || ''}">
+                    <img id="g-img" src="${imSrc(it.images[0])}" alt="${it.images[0].title || ''}" ${fAttr(it.images[0])}>
                     <div class="gallery-cap"><h4 id="g-title">${it.images[0].title || ''}</h4><p id="g-cap">${it.images[0].caption || ''}</p></div>
                 </div>
                 <div class="thumbs">
-                    ${it.images.map((im, k) => `<button class="thumb ${k === 0 ? 'active' : ''}" data-k="${k}"><img src="${im.url}" alt=""></button>`).join('')}
+                    ${it.images.map((im, k) => `<button class="thumb ${k === 0 ? 'active' : ''}" data-k="${k}"><img src="${imSrc(im)}" alt="" ${fAttr(im)}></button>`).join('')}
                 </div>
             </div>` : '';
 
@@ -355,7 +373,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const im = it.images[+t.dataset.k];
             const main = $('g-img');
             main.style.opacity = .2;
-            setTimeout(() => { main.src = im.url; main.style.opacity = 1; }, 150);
+            setTimeout(() => {
+                if (im.file) { main.dataset.f = encodeURIComponent(im.file); main.dataset.i = baseIdx; main.setAttribute('onload', 'window.__ok(this)'); main.setAttribute('onerror', 'window.__fb(this)'); }
+                main.src = imSrc(im); main.style.opacity = 1;
+            }, 150);
             $('g-title').textContent = im.title || '';
             $('g-cap').textContent = im.caption || '';
             body.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
