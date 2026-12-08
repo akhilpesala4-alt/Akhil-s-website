@@ -1,13 +1,24 @@
 /**
  * ============================================================
- * AKHIL PESALA — PORTFOLIO SCRIPT
- * 1. Soft 3D background (Three.js particles + floating shapes)
- * 2. Typing effect, scroll reveal, counters, skill bars
- * 3. Card tilt, cursor glow, scroll progress, active nav
- * 4. Project cards + detail modal (all content in ONE place)
+ * AKHIL PESALA — PORTFOLIO SCRIPT (safe version)
+ * - A missing element can no longer blank the whole page
+ * - Any error is shown in a red bar at the top of the page
+ * - Sections are always revealed, even if something fails
  * ============================================================
  */
+
+/* ---------- Show errors on screen (helps debugging) ---------- */
+window.addEventListener('error', e => {
+    const bar = document.createElement('pre');
+    bar.style.cssText = 'position:fixed;z-index:99999;top:0;left:0;right:0;margin:0;background:#4a0d0d;color:#fff;padding:10px 14px;font:13px/1.4 monospace;white-space:pre-wrap';
+    bar.textContent = 'SCRIPT ERROR: ' + e.message + (e.lineno ? ' (line ' + e.lineno + ')' : '');
+    (document.body || document.documentElement).appendChild(bar);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
+
+    const $ = id => document.getElementById(id);
+    const safe = (name, fn) => { try { fn(); } catch (err) { console.error('[' + name + ']', err); } };
 
     /* ============================================================
        ✏️ EDIT HERE: your contact email + typing roles
@@ -18,18 +29,13 @@ document.addEventListener('DOMContentLoaded', () => {
     /* ============================================================
        ✏️ SENSOR PHOTOS FOLDER (Project 04)
        Folder where your sensor photos are stored, relative to index.html.
-       Must end with a "/". Change this if your folder has another name.
+       Must end with "/". Change it if your folder has another name.
        ============================================================ */
     const P4 = 'images/project4/';
     const img = name => P4 + encodeURIComponent(name);   // handles spaces & brackets in file names
 
     /* ============================================================
        ✏️ EDIT HERE: YOUR PROJECTS & HACKATHONS
-       - type: 'project' or 'hackathon'
-       - icon: emoji shown if you have no image
-       - cover: optional image path (e.g. 'images/p1/cover.jpg')
-       - images: optional gallery [{ url, title, caption }]
-       Add a new object to add a new card — it appears automatically.
        ============================================================ */
     const ITEMS = [
         {
@@ -89,26 +95,26 @@ document.addEventListener('DOMContentLoaded', () => {
             tagline: 'Wiring up sensors, reading their signals and triggering LEDs and a buzzer.',
             status: 'Documented',
             images: [
-                { url: img('angle tilt.JPG.jpeg'),      title: 'Tilt (Angle) Sensor',      caption: 'A tilt switch module connected to the Arduino. When the sensor is tilted, its output changes and the red LED on the breadboard turns on.' },
-                { url: img('angle tilt (2).JPG.jpeg'),  title: 'Tilt (Angle) Sensor',      caption: 'Close view of the tilt sensor wiring (VCC, GND and signal) on the Arduino UNO R4 Minima.' },
-                { url: img('Infrared_sr501_1.jpeg'),    title: 'PIR Motion Sensor (SR501)', caption: 'The SR501 PIR sensor detects infrared heat from a moving hand. On detection, the Arduino lights the blue LED.' },
-                { url: img('Infrared_sr501_2.jpeg'),    title: 'PIR Motion Sensor (SR501)', caption: 'Another angle of the PIR sensor, showing the dome lens and the two potentiometers for sensitivity and delay.' },
-                { url: img('ir_1.jpeg'),                title: 'IR Receiver Module',       caption: 'An infrared receiver reading signals from an AC remote control. The decoded values are shown on the Serial Monitor.' },
-                { url: img('ir2.JPG.jpeg'),             title: 'IR Obstacle Sensor',       caption: 'The IR sensor detects a nearby object (a power bank). Its green indicator and the yellow LED turn on when an obstacle is close.' },
-                { url: img('Lazer_1.jpeg'),             title: 'Laser Module',             caption: 'A laser diode module switched on from an Arduino digital pin, projecting a red beam on the table.' },
-                { url: img('Lazer_2.jpeg'),             title: 'Laser Module',             caption: 'The laser module from another angle, powered with 5V, GND and a signal wire from the board.' },
-                { url: img('magnetuc hallineear.JPG.jpeg'), title: 'Linear Hall Sensor',   caption: 'A linear Hall-effect sensor detecting a magnet. The red LED on the module lights up as the magnet comes close.' },
-                { url: img('Speed_1.jpeg'),             title: 'Speed (Slot) Sensor',      caption: 'A slot-type IR speed sensor. Its green LED shows the beam is clear; blocking the slot gives a pulse used to count speed.' },
-                { url: img('Speed_2.jpeg'),             title: 'Speed (Slot) Sensor',      caption: 'The speed sensor tested with a finger placed in the slot, connected to the Arduino with signal, VCC and GND wires.' },
-                { url: img('Temperature_1.jpeg'),       title: 'DHT11 Temperature & Humidity', caption: 'A DHT11 module connected through a breadboard. It measures air temperature and humidity.' },
-                { url: img('Temperature_2.jpeg'),       title: 'DHT11 Temperature & Humidity', caption: 'Another view of the DHT11 wiring with the Arduino, sending readings over the USB cable.' },
-                { url: img('Touch_1.jpeg'),             title: 'Capacitive Touch Sensor',  caption: 'A touch sensor pad connected to the Arduino. In the idle state the LED stays off.' },
-                { url: img('Touch_2.jpeg'),             title: 'Capacitive Touch Sensor',  caption: 'Touching the circular pad with a finger switches the blue LED on.' },
-                { url: img('Tracking_module_1.jpeg'),   title: 'Tracking (Line) Module',   caption: 'A tracking module with a potentiometer to set the detection threshold. The green LED shows its output state.' },
-                { url: img('Tracking_modul_2e.jpeg'),   title: 'Tracking (Line) Module',   caption: 'When the sensor is triggered, the Arduino turns the blue LED on.' },
-                { url: img('Tracking_module_3.jpeg'),   title: 'Tracking (Line) Module',   caption: 'Testing the module response again, with the LED circuit and resistor on the second Arduino.' },
-                { url: img('soilmoisture.JPG.jpeg'),    title: 'Soil Moisture Sensor',     caption: 'A soil moisture probe wrapped in plastic during a wet/dry test. The yellow LED on the breadboard shows the reading.' },
-                { url: img('ultrasonic.JPG.jpeg'),      title: 'Ultrasonic Sensor + Buzzer', caption: 'An HC-SR04 ultrasonic distance sensor with a red LED and a buzzer that alert when an object comes close.' }
+                { url: img('angle tilt.JPG.jpeg'),          title: 'Tilt (Angle) Sensor',          caption: 'A tilt switch module connected to the Arduino. When the sensor is tilted, its output changes and the red LED on the breadboard turns on.' },
+                { url: img('angle tilt (2).JPG.jpeg'),      title: 'Tilt (Angle) Sensor',          caption: 'Close view of the tilt sensor wiring (VCC, GND and signal) on the Arduino UNO R4 Minima.' },
+                { url: img('Infrared_sr501_1.jpeg'),        title: 'PIR Motion Sensor (SR501)',    caption: 'The SR501 PIR sensor detects infrared heat from a moving hand. On detection, the Arduino lights the blue LED.' },
+                { url: img('Infrared_sr501_2.jpeg'),        title: 'PIR Motion Sensor (SR501)',    caption: 'Another angle of the PIR sensor, showing the dome lens and the two potentiometers for sensitivity and delay.' },
+                { url: img('ir_1.jpeg'),                    title: 'IR Receiver Module',           caption: 'An infrared receiver reading signals from an AC remote control. The decoded values are shown on the Serial Monitor.' },
+                { url: img('ir2.JPG.jpeg'),                 title: 'IR Obstacle Sensor',           caption: 'The IR sensor detects a nearby object (a power bank). Its green indicator and the yellow LED turn on when an obstacle is close.' },
+                { url: img('Lazer_1.jpeg'),                 title: 'Laser Module',                 caption: 'A laser diode module switched on from an Arduino digital pin, projecting a red beam on the table.' },
+                { url: img('Lazer_2.jpeg'),                 title: 'Laser Module',                 caption: 'The laser module from another angle, powered with 5V, GND and a signal wire from the board.' },
+                { url: img('magnetuc hallineear.JPG.jpeg'), title: 'Linear Hall Sensor',           caption: 'A linear Hall-effect sensor detecting a magnet. The red LED on the module lights up as the magnet comes close.' },
+                { url: img('Speed_1.jpeg'),                 title: 'Speed (Slot) Sensor',          caption: 'A slot-type IR speed sensor. Its green LED shows the beam is clear; blocking the slot gives a pulse used to count speed.' },
+                { url: img('Speed_2.jpeg'),                 title: 'Speed (Slot) Sensor',          caption: 'The speed sensor tested with a finger placed in the slot, connected to the Arduino with signal, VCC and GND wires.' },
+                { url: img('Temperature_1.jpeg'),           title: 'DHT11 Temperature & Humidity', caption: 'A DHT11 module connected through a breadboard. It measures air temperature and humidity.' },
+                { url: img('Temperature_2.jpeg'),           title: 'DHT11 Temperature & Humidity', caption: 'Another view of the DHT11 wiring with the Arduino, sending readings over the USB cable.' },
+                { url: img('Touch_1.jpeg'),                 title: 'Capacitive Touch Sensor',      caption: 'A touch sensor pad connected to the Arduino. In the idle state the LED stays off.' },
+                { url: img('Touch_2.jpeg'),                 title: 'Capacitive Touch Sensor',      caption: 'Touching the circular pad with a finger switches the blue LED on.' },
+                { url: img('Tracking_module_1.jpeg'),       title: 'Tracking (Line) Module',       caption: 'A tracking module with a potentiometer to set the detection threshold. The green LED shows its output state.' },
+                { url: img('Tracking_modul_2e.jpeg'),       title: 'Tracking (Line) Module',       caption: 'When the sensor is triggered, the Arduino turns the blue LED on.' },
+                { url: img('Tracking_module_3.jpeg'),       title: 'Tracking (Line) Module',       caption: 'Testing the module response again, with the LED circuit and resistor on the second Arduino.' },
+                { url: img('soilmoisture.JPG.jpeg'),        title: 'Soil Moisture Sensor',         caption: 'A soil moisture probe wrapped in plastic during a wet/dry test. The yellow LED on the breadboard shows the reading.' },
+                { url: img('ultrasonic.JPG.jpeg'),          title: 'Ultrasonic Sensor + Buzzer',   caption: 'An HC-SR04 ultrasonic distance sensor with a red LED and a buzzer that alert when an object comes close.' }
             ],
             objective: 'Understand how different sensors detect motion, light, magnetic fields, touch, temperature, moisture and distance by wiring each one to an Arduino and seeing the result.',
             points: [
@@ -150,64 +156,89 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
 
     /* ============================================================
+       SAFETY NET: make sure sections are visible no matter what
+       ============================================================ */
+    setTimeout(() => {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+    }, 2500);
+
+    /* ============================================================
        BASIC UI
        ============================================================ */
-    document.getElementById('year').textContent = new Date().getFullYear();
+    safe('year', () => { const y = $('year'); if (y) y.textContent = new Date().getFullYear(); });
 
     // Mobile menu
-    const menuBtn = document.getElementById('menu-btn');
-    const navLinks = document.getElementById('nav-links');
-    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    const menuBtn = $('menu-btn');
+    const navLinks = $('nav-links');
+    safe('menu', () => {
+        if (!menuBtn || !navLinks) return;
+        menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+    });
 
     // Navbar shadow, progress bar, active link
-    const nav = document.getElementById('nav');
-    const progress = document.getElementById('progress');
-    const sections = [...document.querySelectorAll('main section[id]')];
-    const links = [...navLinks.querySelectorAll('a')];
-    function onScroll() {
-        const y = window.scrollY;
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
-        nav.classList.toggle('scrolled', y > 20);
-        let current = sections[0].id;
-        sections.forEach(s => { if (y + 140 >= s.offsetTop) current = s.id; });
-        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    safe('scroll', () => {
+        const nav = $('nav');
+        const progress = $('progress');
+        const sections = [...document.querySelectorAll('main section[id]')];
+        const links = navLinks ? [...navLinks.querySelectorAll('a')] : [];
+        function onScroll() {
+            const y = window.scrollY;
+            const max = document.documentElement.scrollHeight - window.innerHeight;
+            if (progress) progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+            if (nav) nav.classList.toggle('scrolled', y > 20);
+            if (!sections.length) return;
+            let current = sections[0].id;
+            sections.forEach(s => { if (y + 140 >= s.offsetTop) current = s.id; });
+            links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+    });
 
     // Cursor glow
-    const glow = document.getElementById('cursor-glow');
-    window.addEventListener('mousemove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+    safe('glow', () => {
+        const glow = $('cursor-glow');
+        if (!glow) return;
+        window.addEventListener('mousemove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+    });
 
     // Typing effect
-    const typed = document.getElementById('typed');
-    let r = 0, c = 0, deleting = false;
-    (function type() {
-        const word = ROLES[r];
-        typed.textContent = word.slice(0, c);
-        if (!deleting && c < word.length) { c++; setTimeout(type, 85); }
-        else if (!deleting) { deleting = true; setTimeout(type, 1500); }
-        else if (c > 0) { c--; setTimeout(type, 40); }
-        else { deleting = false; r = (r + 1) % ROLES.length; setTimeout(type, 300); }
-    })();
+    safe('typing', () => {
+        const typed = $('typed');
+        if (!typed) return;
+        let r = 0, c = 0, deleting = false;
+        (function type() {
+            const word = ROLES[r];
+            typed.textContent = word.slice(0, c);
+            if (!deleting && c < word.length) { c++; setTimeout(type, 85); }
+            else if (!deleting) { deleting = true; setTimeout(type, 1500); }
+            else if (c > 0) { c--; setTimeout(type, 40); }
+            else { deleting = false; r = (r + 1) % ROLES.length; setTimeout(type, 300); }
+        })();
+    });
 
     // Scroll reveal + counters + skill bars
-    function countUp(el) {
-        const target = +el.dataset.count; let n = 0;
-        const t = setInterval(() => { n++; el.textContent = n; if (n >= target) clearInterval(t); }, 180);
-    }
-    const io = new IntersectionObserver(entries => {
-        entries.forEach(en => {
-            if (!en.isIntersecting) return;
-            en.target.classList.add('visible');
-            en.target.querySelectorAll('[data-count]').forEach(countUp);
-            en.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.level + '%');
-            io.unobserve(en.target);
-        });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    safe('reveal', () => {
+        function countUp(el) {
+            const target = +el.dataset.count; let n = 0;
+            const t = setInterval(() => { n++; el.textContent = n; if (n >= target) clearInterval(t); }, 180);
+        }
+        if (typeof IntersectionObserver === 'undefined') {
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+            return;
+        }
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => {
+                if (!en.isIntersecting) return;
+                en.target.classList.add('visible');
+                en.target.querySelectorAll('[data-count]').forEach(countUp);
+                en.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.level + '%');
+                io.unobserve(en.target);
+            });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    });
 
     // 3D tilt (re-usable, also applied to generated cards)
     function applyTilt(el) {
@@ -219,26 +250,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         el.addEventListener('pointerleave', () => { el.style.transform = ''; });
     }
-    document.querySelectorAll('.tilt').forEach(applyTilt);
+    safe('tilt', () => document.querySelectorAll('.tilt').forEach(applyTilt));
 
     // Contact form → opens the visitor's email app addressed to you
-    document.getElementById('contact-form').addEventListener('submit', e => {
-        e.preventDefault();
-        const name = document.getElementById('c-name').value;
-        const email = document.getElementById('c-email').value;
-        const msg = document.getElementById('c-msg').value;
-        const subject = encodeURIComponent('Portfolio message from ' + name);
-        const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
-        window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
-        e.target.reset();
+    safe('contact', () => {
+        const form = $('contact-form');
+        if (!form) return;
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            const name = $('c-name').value;
+            const email = $('c-email').value;
+            const msg = $('c-msg').value;
+            const subject = encodeURIComponent('Portfolio message from ' + name);
+            const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
+            window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+            e.target.reset();
+        });
     });
 
     /* ============================================================
        PROJECT GRID + FILTERS
        ============================================================ */
-    const grid = document.getElementById('grid');
+    const grid = $('grid');
 
     function renderGrid(filter) {
+        if (!grid) return;
         grid.innerHTML = '';
         ITEMS.filter(i => filter === 'all' || i.type === filter).forEach((item, idx) => {
             const card = document.createElement('div');
@@ -261,25 +297,30 @@ document.addEventListener('DOMContentLoaded', () => {
             grid.appendChild(card);
         });
     }
-    renderGrid('all');
+    safe('grid', () => renderGrid('all'));
 
-    document.getElementById('filters').addEventListener('click', e => {
-        const btn = e.target.closest('.chip');
-        if (!btn) return;
-        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-        btn.classList.add('active');
-        renderGrid(btn.dataset.filter);
+    safe('filters', () => {
+        const filters = $('filters');
+        if (!filters) return;
+        filters.addEventListener('click', e => {
+            const btn = e.target.closest('.chip');
+            if (!btn) return;
+            document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+            btn.classList.add('active');
+            renderGrid(btn.dataset.filter);
+        });
     });
 
     /* ============================================================
        DETAIL MODAL + GALLERY
        ============================================================ */
-    const modal = document.getElementById('modal');
-    const box = document.getElementById('modal-box');
-    const head = document.getElementById('modal-head');
-    const body = document.getElementById('modal-body');
+    const modal = $('modal');
+    const box = $('modal-box');
+    const head = $('modal-head');
+    const body = $('modal-body');
 
     function openModal(id) {
+        if (!modal || !box || !head || !body) return;
         const it = ITEMS.find(i => i.id === id);
         if (!it) return;
         head.innerHTML = `<span class="badge">${it.badge}</span><h2>${it.title}</h2>`;
@@ -312,15 +353,15 @@ document.addEventListener('DOMContentLoaded', () => {
         // gallery thumbnail clicks
         body.querySelectorAll('.thumb').forEach(t => t.addEventListener('click', () => {
             const im = it.images[+t.dataset.k];
-            const main = document.getElementById('g-img');
+            const main = $('g-img');
             main.style.opacity = .2;
             setTimeout(() => { main.src = im.url; main.style.opacity = 1; }, 150);
-            document.getElementById('g-title').textContent = im.title || '';
-            document.getElementById('g-cap').textContent = im.caption || '';
+            $('g-title').textContent = im.title || '';
+            $('g-cap').textContent = im.caption || '';
             body.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
             t.classList.add('active');
         }));
-        document.getElementById('m-back').addEventListener('click', closeModal);
+        $('m-back').addEventListener('click', closeModal);
 
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
@@ -328,101 +369,108 @@ document.addEventListener('DOMContentLoaded', () => {
         document.body.style.overflow = 'hidden';
     }
     function closeModal() {
+        if (!modal) return;
         modal.classList.remove('open');
         modal.setAttribute('aria-hidden', 'true');
         document.body.style.overflow = '';
     }
-    document.getElementById('modal-close').addEventListener('click', closeModal);
-    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    safe('modal', () => {
+        const closeBtn = $('modal-close');
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+    });
 
     /* ============================================================
        3D BACKGROUND — soft glowing particles + floating shapes
+       (wrapped so a WebGL problem can never blank the page)
        ============================================================ */
-    const canvas = document.getElementById('bg-canvas');
-    if (!canvas || typeof THREE === 'undefined') return;
+    safe('3d-background', () => {
+        const canvas = $('bg-canvas');
+        if (!canvas || typeof THREE === 'undefined') return;
 
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 200);
-    camera.position.z = 22;
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-    renderer.setSize(innerWidth, innerHeight);
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-
-    // Round glowing sprite texture for particles
-    const spr = document.createElement('canvas'); spr.width = spr.height = 64;
-    const sctx = spr.getContext('2d');
-    const grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-    grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.4, 'rgba(255,255,255,.4)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
-    sctx.fillStyle = grad; sctx.fillRect(0, 0, 64, 64);
-    const sprite = new THREE.CanvasTexture(spr);
-
-    // Particles in three soft colours
-    const COUNT = 320;
-    const pos = new Float32Array(COUNT * 3), col = new Float32Array(COUNT * 3), vel = [];
-    const palette = [new THREE.Color('#8b7bff'), new THREE.Color('#5eead4'), new THREE.Color('#ff9ecb')];
-    for (let i = 0; i < COUNT; i++) {
-        pos[i * 3] = (Math.random() - .5) * 60;
-        pos[i * 3 + 1] = (Math.random() - .5) * 40;
-        pos[i * 3 + 2] = (Math.random() - .5) * 30;
-        const cl = palette[i % 3]; col.set([cl.r, cl.g, cl.b], i * 3);
-        vel.push({ x: (Math.random() - .5) * .012, y: Math.random() * .014 + .004 });
-    }
-    const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
-        size: 0.55, map: sprite, vertexColors: true, transparent: true, opacity: .75,
-        depthWrite: false, blending: THREE.AdditiveBlending
-    }));
-    scene.add(particles);
-
-    // Floating translucent shapes
-    const shapes = [];
-    const geos = [new THREE.IcosahedronGeometry(1.6, 0), new THREE.TorusGeometry(1.3, .35, 12, 40), new THREE.OctahedronGeometry(1.5, 0)];
-    const colors = ['#8b7bff', '#5eead4', '#ff9ecb'];
-    for (let i = 0; i < 7; i++) {
-        const m = new THREE.Mesh(geos[i % 3], new THREE.MeshBasicMaterial({ color: colors[i % 3], wireframe: true, transparent: true, opacity: .22 }));
-        m.position.set((Math.random() - .5) * 38, (Math.random() - .5) * 24, (Math.random() - .5) * 14 - 4);
-        m.userData = { rx: (Math.random() - .5) * .006, ry: (Math.random() - .5) * .008, ph: Math.random() * 6, base: m.position.y };
-        scene.add(m); shapes.push(m);
-    }
-
-    let mx = 0, my = 0;
-    window.addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; });
-    let scrollY = 0;
-    window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
-
-    const clock = new THREE.Clock();
-    (function loop() {
-        requestAnimationFrame(loop);
-        const t = clock.getElapsedTime();
-
-        const arr = pGeo.attributes.position.array;
-        for (let i = 0; i < COUNT; i++) {
-            arr[i * 3] += vel[i].x;
-            arr[i * 3 + 1] += vel[i].y;
-            if (arr[i * 3 + 1] > 20) arr[i * 3 + 1] = -20;     // loop upward drift
-            if (Math.abs(arr[i * 3]) > 30) vel[i].x *= -1;
-        }
-        pGeo.attributes.position.needsUpdate = true;
-
-        shapes.forEach(s => {
-            s.rotation.x += s.userData.rx; s.rotation.y += s.userData.ry;
-            s.position.y = s.userData.base + Math.sin(t * .5 + s.userData.ph) * .8;
-        });
-
-        // gentle parallax with mouse + scroll
-        camera.position.x += (mx * 2.2 - camera.position.x) * .04;
-        camera.position.y += (-my * 1.6 - scrollY * .004 - camera.position.y) * .04;
-        camera.lookAt(0, camera.position.y * .3, 0);
-
-        renderer.render(scene, camera);
-    })();
-
-    window.addEventListener('resize', () => {
-        camera.aspect = innerWidth / innerHeight;
-        camera.updateProjectionMatrix();
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 200);
+        camera.position.z = 22;
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
         renderer.setSize(innerWidth, innerHeight);
+        renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+        // Round glowing sprite texture for particles
+        const spr = document.createElement('canvas'); spr.width = spr.height = 64;
+        const sctx = spr.getContext('2d');
+        const grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+        grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.4, 'rgba(255,255,255,.4)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+        sctx.fillStyle = grad; sctx.fillRect(0, 0, 64, 64);
+        const sprite = new THREE.CanvasTexture(spr);
+
+        // Particles in three soft colours
+        const COUNT = 320;
+        const pos = new Float32Array(COUNT * 3), col = new Float32Array(COUNT * 3), vel = [];
+        const palette = [new THREE.Color('#8b7bff'), new THREE.Color('#5eead4'), new THREE.Color('#ff9ecb')];
+        for (let i = 0; i < COUNT; i++) {
+            pos[i * 3] = (Math.random() - .5) * 60;
+            pos[i * 3 + 1] = (Math.random() - .5) * 40;
+            pos[i * 3 + 2] = (Math.random() - .5) * 30;
+            const cl = palette[i % 3]; col.set([cl.r, cl.g, cl.b], i * 3);
+            vel.push({ x: (Math.random() - .5) * .012, y: Math.random() * .014 + .004 });
+        }
+        const pGeo = new THREE.BufferGeometry();
+        pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+        const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+            size: 0.55, map: sprite, vertexColors: true, transparent: true, opacity: .75,
+            depthWrite: false, blending: THREE.AdditiveBlending
+        }));
+        scene.add(particles);
+
+        // Floating translucent shapes
+        const shapes = [];
+        const geos = [new THREE.IcosahedronGeometry(1.6, 0), new THREE.TorusGeometry(1.3, .35, 12, 40), new THREE.OctahedronGeometry(1.5, 0)];
+        const colors = ['#8b7bff', '#5eead4', '#ff9ecb'];
+        for (let i = 0; i < 7; i++) {
+            const m = new THREE.Mesh(geos[i % 3], new THREE.MeshBasicMaterial({ color: colors[i % 3], wireframe: true, transparent: true, opacity: .22 }));
+            m.position.set((Math.random() - .5) * 38, (Math.random() - .5) * 24, (Math.random() - .5) * 14 - 4);
+            m.userData = { rx: (Math.random() - .5) * .006, ry: (Math.random() - .5) * .008, ph: Math.random() * 6, base: m.position.y };
+            scene.add(m); shapes.push(m);
+        }
+
+        let mx = 0, my = 0;
+        window.addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; });
+        let scrollY = 0;
+        window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
+
+        const clock = new THREE.Clock();
+        (function loop() {
+            requestAnimationFrame(loop);
+            const t = clock.getElapsedTime();
+
+            const arr = pGeo.attributes.position.array;
+            for (let i = 0; i < COUNT; i++) {
+                arr[i * 3] += vel[i].x;
+                arr[i * 3 + 1] += vel[i].y;
+                if (arr[i * 3 + 1] > 20) arr[i * 3 + 1] = -20;     // loop upward drift
+                if (Math.abs(arr[i * 3]) > 30) vel[i].x *= -1;
+            }
+            pGeo.attributes.position.needsUpdate = true;
+
+            shapes.forEach(s => {
+                s.rotation.x += s.userData.rx; s.rotation.y += s.userData.ry;
+                s.position.y = s.userData.base + Math.sin(t * .5 + s.userData.ph) * .8;
+            });
+
+            // gentle parallax with mouse + scroll
+            camera.position.x += (mx * 2.2 - camera.position.x) * .04;
+            camera.position.y += (-my * 1.6 - scrollY * .004 - camera.position.y) * .04;
+            camera.lookAt(0, camera.position.y * .3, 0);
+
+            renderer.render(scene, camera);
+        })();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = innerWidth / innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(innerWidth, innerHeight);
+        });
     });
 });
