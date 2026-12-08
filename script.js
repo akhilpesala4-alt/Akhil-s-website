@@ -142,6 +142,30 @@ document.addEventListener('DOMContentLoaded', () => {
             specs: [{ label: 'Board', value: 'Arduino UNO R4 Minima' }, { label: 'Sensors', value: '11 modules' }, { label: 'Language', value: 'Arduino C++' }]
         },
         {
+            id: 'p5', type: 'project', label: 'Project 05', category: 'Analog Electronics', icon: '〰️',
+            cover: '', coverFile: 'clippers-clampers-1.jpeg', tag: 'Circuits',
+            title: 'Clippers and Clampers',
+            summary: 'Diode wave-shaping circuits: clippers slice off signal peaks, clampers shift the DC level of a waveform.',
+            badge: 'PROJECT 05 · ANALOG',
+            tagline: 'How diodes, resistors and capacitors reshape AC signals, with circuit diagrams and waveforms.',
+            status: 'Documented',
+            images: [
+                { file: ('clippers-clampers-1.jpeg'), title: 'Clipper (Positive Shunt) and Clamper (Positive Restorer)', caption: 'Top: a positive shunt clipper removes the positive half of the sine wave. Bottom: a positive clamper (capacitor, diode and load resistor) lifts the whole waveform so its lowest point rests on 0 V.' },
+                { file: ('clippers-clampers-2.jpeg'), title: 'Negative Clamper Circuit', caption: 'The input sine wave (+Vm to -Vm) is shifted downward by the charged capacitor, so the output peaks at 0 V and swings down to -2Vm.' }
+            ],
+            objective: 'Clipper circuits prevent an AC signal from going beyond specified voltage limits by slicing off its peaks. They are also called voltage limiters because they limit the voltage in a circuit. Clamper circuits add a DC component to an AC input, moving the whole waveform up or down without changing its shape. They need a capacitor, a diode and a resistor, and are also called DC restorers because they store DC energy.',
+            points: [
+                { name: 'Clipper: working', text: 'When the input pushes the diode into forward conduction, it acts like a closed switch and clamps the output to that voltage. When reverse-biased, it acts as an open circuit and passes the input unchanged.' },
+                { name: 'Clipper: types', text: '<b>Positive clipper:</b> slices off the positive peak.<br><b>Negative clipper:</b> slices off the negative peak.<br><b>Biased clipper:</b> a DC reference in series with the diode sets any threshold (e.g. clip everything above +3 V).<br><b>Two-way clipper:</b> two antiparallel diodes (or Zeners) clip both peaks.' },
+                { name: 'Clipper: uses', text: '<b>Overvoltage protection:</b> stops spikes reaching sensitive ICs or microcontrollers.<br><b>FM receivers (limiters):</b> removes amplitude noise before demodulation.<br><b>Waveform generation:</b> heavy clipping turns a sine wave into an approximate square wave.' },
+                { name: 'Clamper: working', text: 'In the first half-cycle that forward-biases the diode, the capacitor charges quickly to the peak input voltage (Vp). When the input swings back, the diode stops conducting and the charged capacitor acts like a battery in series with the input, shifting the baseline by +Vp or -Vp.' },
+                { name: 'Clamper: types', text: '<b>Positive clamper:</b> shifts the waveform up so the negative peak rests on the zero line (or a set reference).<br><b>Negative clamper:</b> shifts it down so the positive peak rests on the zero line.<br><b>Biased clamper:</b> an external DC source clamps the peak to a non-zero level (e.g. negative peak at +5 V).' },
+                { name: 'Clamper: uses', text: '<b>DC restoration in displays:</b> restores the DC baseline of analogue composite video (CRT TVs, monitor drivers).<br><b>Voltage doublers and multipliers:</b> with rectifier diodes, clamping stages form Cockcroft-Walton multipliers for high-voltage supplies.<br><b>Preamplifier and biasing circuits:</b> sets predictable DC operating points without destroying signal amplitude.' }
+            ],
+            outcomes: ['A clipper changes the shape of a signal by cutting its peaks; a clamper keeps the shape and only shifts its DC level.', 'A diode switches between conducting (forward-biased) and blocking (reverse-biased) to shape the waveform.', 'A capacitor charged to the peak voltage acts like a battery in series with the input in a clamper.', 'Biasing with a DC source lets you choose exactly where the clipping or clamping level sits.'],
+            specs: [{ label: 'Clipper parts', value: 'Diode + resistor' }, { label: 'Clamper parts', value: 'Diode + capacitor + resistor' }, { label: 'Clipper effect', value: 'Limits voltage' }, { label: 'Clamper effect', value: 'Shifts DC level' }]
+        },
+        {
             id: 'h1', type: 'hackathon', label: 'Hackathon 01', category: 'Rapid Sprint', icon: '⚡',
             cover: '', tag: 'Hackathon',
             title: 'Hackathon Project One',
