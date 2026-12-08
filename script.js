@@ -16,6 +16,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const ROLES = ['student & builder.', 'web developer.', 'problem solver.', 'lifelong learner.'];
 
     /* ============================================================
+       ✏️ SENSOR PHOTOS FOLDER (Project 04)
+       Folder where your sensor photos are stored, relative to index.html.
+       Must end with a "/". Change this if your folder has another name.
+       ============================================================ */
+    const P4 = 'images/project4/';
+    const img = name => P4 + encodeURIComponent(name);   // handles spaces & brackets in file names
+
+    /* ============================================================
        ✏️ EDIT HERE: YOUR PROJECTS & HACKATHONS
        - type: 'project' or 'hackathon'
        - icon: emoji shown if you have no image
@@ -74,42 +82,42 @@ document.addEventListener('DOMContentLoaded', () => {
         },
         {
             id: 'p4', type: 'project', label: 'Project 04', category: 'Hardware', icon: '🔧',
-            cover: 'images/project4/hall-1.jpeg', tag: 'Hardware',
+            cover: img('magnetuc hallineear.JPG.jpeg'), tag: 'Hardware',
             title: 'Arduino Sensor Exploration',
-            summary: 'Hands-on experiments with 10+ sensors on an Arduino UNO R4 Minima: tilt, PIR, IR, laser, Hall, touch, DHT11, ultrasonic and more.',
+            summary: 'Hands-on experiments with 11 sensors on an Arduino UNO R4 Minima: tilt, PIR, IR, laser, Hall, touch, temperature, soil moisture, ultrasonic and more.',
             badge: 'PROJECT 04 · HARDWARE',
             tagline: 'Wiring up sensors, reading their signals and triggering LEDs and a buzzer.',
             status: 'Documented',
             images: [
-                { url: 'images/project4/tilt-1.jpeg',      title: 'Tilt Sensor',           caption: 'Tilt switch module wired to the Arduino; the red LED reacts when tilted.' },
-                { url: 'images/project4/tilt-2.jpeg',      title: 'Tilt Sensor',           caption: 'Close-up of the wiring on the Arduino UNO R4 Minima.' },
-                { url: 'images/project4/pir-1.jpeg',       title: 'PIR Motion Sensor',     caption: 'The SR501 PIR sensor detects hand movement and lights the blue LED.' },
-                { url: 'images/project4/pir-2.jpeg',       title: 'PIR Motion Sensor',     caption: 'Another view of the PIR sensor and its wiring.' },
-                { url: 'images/project4/ir-receiver.jpeg', title: 'IR Receiver',           caption: 'Receiving signals from an AC remote and printing them on the Serial Monitor.' },
-                { url: 'images/project4/ir-obstacle.jpeg', title: 'IR Obstacle Sensor',    caption: 'Sensor detects the nearby surface and lights the LED.' },
-                { url: 'images/project4/laser-1.jpeg',     title: 'Laser Module',          caption: 'Laser diode module switched on from an Arduino pin.' },
-                { url: 'images/project4/laser-2.jpeg',     title: 'Laser Module',          caption: 'The laser beam from a different angle.' },
-                { url: 'images/project4/hall-1.jpeg',      title: 'Linear Hall Sensor',    caption: 'Bringing a magnet close to the Hall sensor triggers its output LED.' },
-                { url: 'images/project4/water.jpeg',       title: 'Water / Rain Sensor',   caption: 'Testing the water sensor and switching on the yellow LED.' },
-                { url: 'images/project4/slot-1.jpeg',      title: 'Slot (Opto) Sensor',    caption: 'Slot-type IR sensor; the LED changes when the gap is blocked.' },
-                { url: 'images/project4/slot-2.jpeg',      title: 'Slot (Opto) Sensor',    caption: 'The same sensor tested with a finger in the slot.' },
-                { url: 'images/project4/dht11-1.jpeg',     title: 'DHT11 Temp & Humidity', caption: 'DHT11 module connected through a breadboard.' },
-                { url: 'images/project4/dht11-2.jpeg',     title: 'DHT11 Temp & Humidity', caption: 'Another angle of the DHT11 wiring.' },
-                { url: 'images/project4/touch-1.jpeg',     title: 'Touch Sensor',          caption: 'Capacitive touch module, idle state.' },
-                { url: 'images/project4/touch-2.jpeg',     title: 'Touch Sensor',          caption: 'Touching the pad turns the blue LED on.' },
-                { url: 'images/project4/module-1.jpeg',    title: 'Digital Sensor Module', caption: 'Sensor with an adjustable threshold; the LED is off.' },
-                { url: 'images/project4/module-2.jpeg',    title: 'Digital Sensor Module', caption: 'Triggered: the output LED turns on.' },
-                { url: 'images/project4/module-3.jpeg',    title: 'Digital Sensor Module', caption: 'Testing the response from another angle.' },
-                { url: 'images/project4/ultrasonic.jpeg',  title: 'Ultrasonic + Buzzer',   caption: 'HC-SR04 distance sensor with an LED and buzzer alert.' }
+                { url: img('angle tilt.JPG.jpeg'),      title: 'Tilt (Angle) Sensor',      caption: 'A tilt switch module connected to the Arduino. When the sensor is tilted, its output changes and the red LED on the breadboard turns on.' },
+                { url: img('angle tilt (2).JPG.jpeg'),  title: 'Tilt (Angle) Sensor',      caption: 'Close view of the tilt sensor wiring (VCC, GND and signal) on the Arduino UNO R4 Minima.' },
+                { url: img('Infrared_sr501_1.jpeg'),    title: 'PIR Motion Sensor (SR501)', caption: 'The SR501 PIR sensor detects infrared heat from a moving hand. On detection, the Arduino lights the blue LED.' },
+                { url: img('Infrared_sr501_2.jpeg'),    title: 'PIR Motion Sensor (SR501)', caption: 'Another angle of the PIR sensor, showing the dome lens and the two potentiometers for sensitivity and delay.' },
+                { url: img('ir_1.jpeg'),                title: 'IR Receiver Module',       caption: 'An infrared receiver reading signals from an AC remote control. The decoded values are shown on the Serial Monitor.' },
+                { url: img('ir2.JPG.jpeg'),             title: 'IR Obstacle Sensor',       caption: 'The IR sensor detects a nearby object (a power bank). Its green indicator and the yellow LED turn on when an obstacle is close.' },
+                { url: img('Lazer_1.jpeg'),             title: 'Laser Module',             caption: 'A laser diode module switched on from an Arduino digital pin, projecting a red beam on the table.' },
+                { url: img('Lazer_2.jpeg'),             title: 'Laser Module',             caption: 'The laser module from another angle, powered with 5V, GND and a signal wire from the board.' },
+                { url: img('magnetuc hallineear.JPG.jpeg'), title: 'Linear Hall Sensor',   caption: 'A linear Hall-effect sensor detecting a magnet. The red LED on the module lights up as the magnet comes close.' },
+                { url: img('Speed_1.jpeg'),             title: 'Speed (Slot) Sensor',      caption: 'A slot-type IR speed sensor. Its green LED shows the beam is clear; blocking the slot gives a pulse used to count speed.' },
+                { url: img('Speed_2.jpeg'),             title: 'Speed (Slot) Sensor',      caption: 'The speed sensor tested with a finger placed in the slot, connected to the Arduino with signal, VCC and GND wires.' },
+                { url: img('Temperature_1.jpeg'),       title: 'DHT11 Temperature & Humidity', caption: 'A DHT11 module connected through a breadboard. It measures air temperature and humidity.' },
+                { url: img('Temperature_2.jpeg'),       title: 'DHT11 Temperature & Humidity', caption: 'Another view of the DHT11 wiring with the Arduino, sending readings over the USB cable.' },
+                { url: img('Touch_1.jpeg'),             title: 'Capacitive Touch Sensor',  caption: 'A touch sensor pad connected to the Arduino. In the idle state the LED stays off.' },
+                { url: img('Touch_2.jpeg'),             title: 'Capacitive Touch Sensor',  caption: 'Touching the circular pad with a finger switches the blue LED on.' },
+                { url: img('Tracking_module_1.jpeg'),   title: 'Tracking (Line) Module',   caption: 'A tracking module with a potentiometer to set the detection threshold. The green LED shows its output state.' },
+                { url: img('Tracking_modul_2e.jpeg'),   title: 'Tracking (Line) Module',   caption: 'When the sensor is triggered, the Arduino turns the blue LED on.' },
+                { url: img('Tracking_module_3.jpeg'),   title: 'Tracking (Line) Module',   caption: 'Testing the module response again, with the LED circuit and resistor on the second Arduino.' },
+                { url: img('soilmoisture.JPG.jpeg'),    title: 'Soil Moisture Sensor',     caption: 'A soil moisture probe wrapped in plastic during a wet/dry test. The yellow LED on the breadboard shows the reading.' },
+                { url: img('ultrasonic.JPG.jpeg'),      title: 'Ultrasonic Sensor + Buzzer', caption: 'An HC-SR04 ultrasonic distance sensor with a red LED and a buzzer that alert when an object comes close.' }
             ],
-            objective: 'Understand how different sensors detect motion, light, magnetic fields, touch, temperature and distance by wiring each one to an Arduino and seeing the result.',
+            objective: 'Understand how different sensors detect motion, light, magnetic fields, touch, temperature, moisture and distance by wiring each one to an Arduino and seeing the result.',
             points: [
                 { name: 'Wiring', text: 'Connected power, ground and signal pins for each module on the Arduino UNO R4 Minima.' },
                 { name: 'Output', text: 'Used LEDs, a buzzer and the Serial Monitor to show what each sensor detects.' },
                 { name: 'Tuning', text: 'Adjusted the blue potentiometer on modules to set the detection threshold.' }
             ],
             outcomes: ['Learned how digital and analog sensors differ.', 'Practised wiring breadboards and debugging circuits.', 'Read sensor data with Arduino code.'],
-            specs: [{ label: 'Board', value: 'Arduino UNO R4 Minima' }, { label: 'Sensors', value: '10+ modules' }, { label: 'Language', value: 'Arduino C++' }]
+            specs: [{ label: 'Board', value: 'Arduino UNO R4 Minima' }, { label: 'Sensors', value: '11 modules' }, { label: 'Language', value: 'Arduino C++' }]
         },
         {
             id: 'h1', type: 'hackathon', label: 'Hackathon 01', category: 'Rapid Sprint', icon: '⚡',
