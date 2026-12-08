@@ -1,4 +1,79 @@
-{
+/**
+ * ============================================================
+ * AKHIL PESALA — PORTFOLIO SCRIPT
+ * 1. Soft 3D background (Three.js particles + floating shapes)
+ * 2. Typing effect, scroll reveal, counters, skill bars
+ * 3. Card tilt, cursor glow, scroll progress, active nav
+ * 4. Project cards + detail modal (all content in ONE place)
+ * ============================================================
+ */
+document.addEventListener('DOMContentLoaded', () => {
+
+    /* ============================================================
+       ✏️ EDIT HERE: your contact email + typing roles
+       ============================================================ */
+    const MY_EMAIL = 'your-email@example.com';   // <-- put your real email
+    const ROLES = ['student & builder.', 'web developer.', 'problem solver.', 'lifelong learner.'];
+
+    /* ============================================================
+       ✏️ EDIT HERE: YOUR PROJECTS & HACKATHONS
+       - type: 'project' or 'hackathon'
+       - icon: emoji shown if you have no image
+       - cover: optional image path (e.g. 'images/p1/cover.jpg')
+       - images: optional gallery [{ url, title, caption }]
+       Add a new object to add a new card — it appears automatically.
+       ============================================================ */
+    const ITEMS = [
+        {
+            id: 'p1', type: 'project', label: 'Project 01', category: 'Web Development', icon: '🌐',
+            cover: 'images/project1/final%20image.jpeg', tag: 'Web',
+            title: 'Personal Portfolio Website',
+            summary: 'An interactive 3D portfolio built with HTML, CSS and JavaScript.',
+            badge: 'PROJECT 01 · WEB',
+            tagline: 'The site you are looking at — designed and coded from scratch.',
+            status: 'Live',
+            images: [
+                { url: 'images/project1/final%20image.jpeg', title: 'Final Result', caption: 'The finished project.' }
+                // To add more photos: put a comma after the line above, then copy it and change the url/title/caption
+            ],
+            objective: 'Create a personal website that feels alive: smooth animations, a 3D background and an easy way to showcase my work.',
+            points: [
+                { name: 'Design', text: 'A calm twilight palette with glass cards and gradient accents.' },
+                { name: 'Interactivity', text: 'Tilt cards, scroll reveals, typing text and a project popup.' },
+                { name: '3D Background', text: 'Three.js particles and floating shapes that follow the mouse.' }
+            ],
+            outcomes: ['Learned layout with CSS Grid and Flexbox.', 'Practised DOM scripting and animation.', 'Used Three.js for the first time.'],
+            specs: [{ label: 'Stack', value: 'HTML · CSS · JS' }, { label: '3D', value: 'Three.js' }]
+        },
+        {
+            id: 'p2', type: 'project', label: 'Project 02', category: 'Programming', icon: '🐍',
+            cover: '', tag: 'Python',
+            title: 'Python Mini Project',
+            summary: 'Replace this with your own Python project description.',
+            badge: 'PROJECT 02 · PYTHON',
+            tagline: 'A short line about what this project does.',
+            status: 'In progress',
+            images: [],
+            objective: 'Explain the problem you wanted to solve or the thing you wanted to learn.',
+            points: [{ name: 'Step 1', text: 'Describe how it works.' }, { name: 'Step 2', text: 'Describe a tricky part you solved.' }],
+            outcomes: ['Write what you learned here.', 'Add more points as you grow.'],
+            specs: [{ label: 'Language', value: 'Python' }]
+        },
+        {
+            id: 'p3', type: 'project', label: 'Project 03', category: 'Design', icon: '🎨',
+            cover: '', tag: 'UI',
+            title: 'UI Design Concept',
+            summary: 'Replace this with a design or app idea you worked on.',
+            badge: 'PROJECT 03 · DESIGN',
+            tagline: 'A short line about the idea.',
+            status: 'Concept',
+            images: [],
+            objective: 'What problem does this design solve, and for whom?',
+            points: [{ name: 'Research', text: 'What you looked at before designing.' }],
+            outcomes: ['Write what you learned here.'],
+            specs: [{ label: 'Tools', value: 'Figma / Canva' }]
+        },
+        {
     id: 'p4', type: 'project', label: 'Project 04', category: 'Hardware', icon: '🔧',
     cover: 'images/project4/hall-1.jpeg', tag: 'Hardware',
     title: 'Arduino Sensor Exploration',
@@ -36,4 +111,311 @@
     ],
     outcomes: ['Learned how digital and analog sensors differ.', 'Practised wiring breadboards and debugging circuits.', 'Read sensor data with Arduino code.'],
     specs: [{ label: 'Board', value: 'Arduino UNO R4 Minima' }, { label: 'Sensors', value: '10+ modules' }, { label: 'Language', value: 'Arduino C++' }]
-}
+},
+        {
+            id: 'h1', type: 'hackathon', label: 'Hackathon 01', category: 'Rapid Sprint', icon: '⚡',
+            cover: '', tag: 'Hackathon',
+            title: 'Hackathon Project One',
+            summary: 'Replace with the name and result of your first hackathon.',
+            badge: 'HACKATHON 01',
+            tagline: 'Built an idea from zero to demo in a short time.',
+            status: 'Completed',
+            images: [],
+            objective: 'Describe the challenge statement and your idea.',
+            points: [{ name: 'Team', text: 'Who you worked with and your role.' }, { name: 'Build', text: 'What you built and how.' }],
+            outcomes: ['Teamwork under time pressure.', 'Presenting an idea clearly.'],
+            specs: [{ label: 'Event', value: 'Event name' }, { label: 'Duration', value: '24 hours' }]
+        },
+        {
+            id: 'h2', type: 'hackathon', label: 'Hackathon 02', category: 'AI Challenge', icon: '🤖',
+            cover: '', tag: 'Hackathon',
+            title: 'AI Innovation Sprint',
+            summary: 'Replace with your second hackathon story.',
+            badge: 'HACKATHON 02 · AI',
+            tagline: 'Applied AI to a real-world problem statement.',
+            status: 'Completed',
+            images: [],
+            objective: 'Describe the problem and how AI helped.',
+            points: [{ name: 'Approach', text: 'Which model or tool you used and why.' }],
+            outcomes: ['What you learned about AI.', 'What you would improve next time.'],
+            specs: [{ label: 'Focus', value: 'AI / ML' }]
+        }
+    ];
+
+    /* ============================================================
+       BASIC UI
+       ============================================================ */
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menu-btn');
+    const navLinks = document.getElementById('nav-links');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+    // Navbar shadow, progress bar, active link
+    const nav = document.getElementById('nav');
+    const progress = document.getElementById('progress');
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const links = [...navLinks.querySelectorAll('a')];
+    function onScroll() {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
+        nav.classList.toggle('scrolled', y > 20);
+        let current = sections[0].id;
+        sections.forEach(s => { if (y + 140 >= s.offsetTop) current = s.id; });
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + current));
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Cursor glow
+    const glow = document.getElementById('cursor-glow');
+    window.addEventListener('mousemove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+
+    // Typing effect
+    const typed = document.getElementById('typed');
+    let r = 0, c = 0, deleting = false;
+    (function type() {
+        const word = ROLES[r];
+        typed.textContent = word.slice(0, c);
+        if (!deleting && c < word.length) { c++; setTimeout(type, 85); }
+        else if (!deleting) { deleting = true; setTimeout(type, 1500); }
+        else if (c > 0) { c--; setTimeout(type, 40); }
+        else { deleting = false; r = (r + 1) % ROLES.length; setTimeout(type, 300); }
+    })();
+
+    // Scroll reveal + counters + skill bars
+    function countUp(el) {
+        const target = +el.dataset.count; let n = 0;
+        const t = setInterval(() => { n++; el.textContent = n; if (n >= target) clearInterval(t); }, 180);
+    }
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+            if (!en.isIntersecting) return;
+            en.target.classList.add('visible');
+            en.target.querySelectorAll('[data-count]').forEach(countUp);
+            en.target.querySelectorAll('.bar i').forEach(b => b.style.width = b.dataset.level + '%');
+            io.unobserve(en.target);
+        });
+    }, { threshold: 0.15 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // 3D tilt (re-usable, also applied to generated cards)
+    function applyTilt(el) {
+        el.addEventListener('pointermove', e => {
+            const b = el.getBoundingClientRect();
+            const x = (e.clientX - b.left) / b.width - 0.5;
+            const y = (e.clientY - b.top) / b.height - 0.5;
+            el.style.transform = `perspective(900px) rotateX(${-y * 10}deg) rotateY(${x * 10}deg) translateY(-4px)`;
+        });
+        el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+    }
+    document.querySelectorAll('.tilt').forEach(applyTilt);
+
+    // Contact form → opens the visitor's email app addressed to you
+    document.getElementById('contact-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('c-name').value;
+        const email = document.getElementById('c-email').value;
+        const msg = document.getElementById('c-msg').value;
+        const subject = encodeURIComponent('Portfolio message from ' + name);
+        const body = encodeURIComponent(msg + '\n\n— ' + name + ' (' + email + ')');
+        window.location.href = `mailto:${MY_EMAIL}?subject=${subject}&body=${body}`;
+        e.target.reset();
+    });
+
+    /* ============================================================
+       PROJECT GRID + FILTERS
+       ============================================================ */
+    const grid = document.getElementById('grid');
+
+    function renderGrid(filter) {
+        grid.innerHTML = '';
+        ITEMS.filter(i => filter === 'all' || i.type === filter).forEach((item, idx) => {
+            const card = document.createElement('div');
+            card.className = 'card glass tilt';
+            card.style.animationDelay = (idx * 70) + 'ms';
+            const cover = item.cover || (item.images[0] && item.images[0].url);
+            const hues = ['139,123,255', '94,234,212', '255,158,203'];
+            const thumbStyle = cover ? '' : `background: linear-gradient(135deg, rgba(${hues[idx % 3]},.28), rgba(13,11,31,.6));`;
+            card.innerHTML = `
+                <div class="card-thumb" style="${thumbStyle}">
+                    ${cover ? `<img src="${cover}" alt="${item.title}" onerror="this.remove()">` : item.icon}
+                    <span class="card-tag">${item.tag}</span>
+                </div>
+                <div class="card-meta">${item.label} · ${item.category}</div>
+                <h3>${item.title}</h3>
+                <p>${item.summary}</p>
+                <div class="card-foot"><span>● ${item.status}</span><span>Open <i>↗</i></span></div>`;
+            card.addEventListener('click', () => openModal(item.id));
+            applyTilt(card);
+            grid.appendChild(card);
+        });
+    }
+    renderGrid('all');
+
+    document.getElementById('filters').addEventListener('click', e => {
+        const btn = e.target.closest('.chip');
+        if (!btn) return;
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        renderGrid(btn.dataset.filter);
+    });
+
+    /* ============================================================
+       DETAIL MODAL + GALLERY
+       ============================================================ */
+    const modal = document.getElementById('modal');
+    const box = document.getElementById('modal-box');
+    const head = document.getElementById('modal-head');
+    const body = document.getElementById('modal-body');
+
+    function openModal(id) {
+        const it = ITEMS.find(i => i.id === id);
+        if (!it) return;
+        head.innerHTML = `<span class="badge">${it.badge}</span><h2>${it.title}</h2>`;
+
+        const gallery = it.images.length ? `
+            <div>
+                <div class="m-title">Photo gallery (${it.images.length})</div>
+                <div class="gallery-main">
+                    <img id="g-img" src="${it.images[0].url}" alt="${it.images[0].title || ''}">
+                    <div class="gallery-cap"><h4 id="g-title">${it.images[0].title || ''}</h4><p id="g-cap">${it.images[0].caption || ''}</p></div>
+                </div>
+                <div class="thumbs">
+                    ${it.images.map((im, k) => `<button class="thumb ${k === 0 ? 'active' : ''}" data-k="${k}"><img src="${im.url}" alt=""></button>`).join('')}
+                </div>
+            </div>` : '';
+
+        const points = it.points && it.points.length ? `
+            <div><div class="m-title">How it works</div>
+            <div class="m-specs">${it.points.map(p => `<div class="m-box"><b style="color:var(--text)">${p.name}</b><br>${p.text}</div>`).join('')}</div></div>` : '';
+
+        body.innerHTML = `
+            <p class="m-tagline">${it.tagline}</p>
+            ${gallery}
+            <div><div class="m-title">Purpose</div><div class="m-box">${it.objective}</div></div>
+            ${points}
+            <div><div class="m-title">What I learned</div><ul class="m-list">${it.outcomes.map(o => `<li>${o}</li>`).join('')}</ul></div>
+            <div><div class="m-title">Details</div><div class="m-specs">${it.specs.map(s => `<div class="m-spec"><span>${s.label}</span><b>${s.value}</b></div>`).join('')}</div></div>
+            <div class="m-actions"><button class="btn" id="m-back">Back to portfolio</button></div>`;
+
+        // gallery thumbnail clicks
+        body.querySelectorAll('.thumb').forEach(t => t.addEventListener('click', () => {
+            const im = it.images[+t.dataset.k];
+            const main = document.getElementById('g-img');
+            main.style.opacity = .2;
+            setTimeout(() => { main.src = im.url; main.style.opacity = 1; }, 150);
+            document.getElementById('g-title').textContent = im.title || '';
+            document.getElementById('g-cap').textContent = im.caption || '';
+            body.querySelectorAll('.thumb').forEach(x => x.classList.remove('active'));
+            t.classList.add('active');
+        }));
+        document.getElementById('m-back').addEventListener('click', closeModal);
+
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        box.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    /* ============================================================
+       3D BACKGROUND — soft glowing particles + floating shapes
+       ============================================================ */
+    const canvas = document.getElementById('bg-canvas');
+    if (!canvas || typeof THREE === 'undefined') return;
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 200);
+    camera.position.z = 22;
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+
+    // Round glowing sprite texture for particles
+    const spr = document.createElement('canvas'); spr.width = spr.height = 64;
+    const sctx = spr.getContext('2d');
+    const grad = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, 'rgba(255,255,255,1)'); grad.addColorStop(0.4, 'rgba(255,255,255,.4)'); grad.addColorStop(1, 'rgba(255,255,255,0)');
+    sctx.fillStyle = grad; sctx.fillRect(0, 0, 64, 64);
+    const sprite = new THREE.CanvasTexture(spr);
+
+    // Particles in three soft colours
+    const COUNT = 320;
+    const pos = new Float32Array(COUNT * 3), col = new Float32Array(COUNT * 3), vel = [];
+    const palette = [new THREE.Color('#8b7bff'), new THREE.Color('#5eead4'), new THREE.Color('#ff9ecb')];
+    for (let i = 0; i < COUNT; i++) {
+        pos[i * 3] = (Math.random() - .5) * 60;
+        pos[i * 3 + 1] = (Math.random() - .5) * 40;
+        pos[i * 3 + 2] = (Math.random() - .5) * 30;
+        const cl = palette[i % 3]; col.set([cl.r, cl.g, cl.b], i * 3);
+        vel.push({ x: (Math.random() - .5) * .012, y: Math.random() * .014 + .004 });
+    }
+    const pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+        size: 0.55, map: sprite, vertexColors: true, transparent: true, opacity: .75,
+        depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    scene.add(particles);
+
+    // Floating translucent shapes
+    const shapes = [];
+    const geos = [new THREE.IcosahedronGeometry(1.6, 0), new THREE.TorusGeometry(1.3, .35, 12, 40), new THREE.OctahedronGeometry(1.5, 0)];
+    const colors = ['#8b7bff', '#5eead4', '#ff9ecb'];
+    for (let i = 0; i < 7; i++) {
+        const m = new THREE.Mesh(geos[i % 3], new THREE.MeshBasicMaterial({ color: colors[i % 3], wireframe: true, transparent: true, opacity: .22 }));
+        m.position.set((Math.random() - .5) * 38, (Math.random() - .5) * 24, (Math.random() - .5) * 14 - 4);
+        m.userData = { rx: (Math.random() - .5) * .006, ry: (Math.random() - .5) * .008, ph: Math.random() * 6, base: m.position.y };
+        scene.add(m); shapes.push(m);
+    }
+
+    let mx = 0, my = 0;
+    window.addEventListener('mousemove', e => { mx = (e.clientX / innerWidth - .5) * 2; my = (e.clientY / innerHeight - .5) * 2; });
+    let scrollY = 0;
+    window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
+
+    const clock = new THREE.Clock();
+    (function loop() {
+        requestAnimationFrame(loop);
+        const t = clock.getElapsedTime();
+
+        const arr = pGeo.attributes.position.array;
+        for (let i = 0; i < COUNT; i++) {
+            arr[i * 3] += vel[i].x;
+            arr[i * 3 + 1] += vel[i].y;
+            if (arr[i * 3 + 1] > 20) arr[i * 3 + 1] = -20;     // loop upward drift
+            if (Math.abs(arr[i * 3]) > 30) vel[i].x *= -1;
+        }
+        pGeo.attributes.position.needsUpdate = true;
+
+        shapes.forEach(s => {
+            s.rotation.x += s.userData.rx; s.rotation.y += s.userData.ry;
+            s.position.y = s.userData.base + Math.sin(t * .5 + s.userData.ph) * .8;
+        });
+
+        // gentle parallax with mouse + scroll
+        camera.position.x += (mx * 2.2 - camera.position.x) * .04;
+        camera.position.y += (-my * 1.6 - scrollY * .004 - camera.position.y) * .04;
+        camera.lookAt(0, camera.position.y * .3, 0);
+
+        renderer.render(scene, camera);
+    })();
+
+    window.addEventListener('resize', () => {
+        camera.aspect = innerWidth / innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(innerWidth, innerHeight);
+    });
+});
